@@ -46,6 +46,52 @@ def fetch_question():
     return text
 
 
+# The moving headline: typed one line at a time, in a loop (his ask, 4 Dec).
+TYPED = [
+    "I've led teams for 13+ years.",
+    "I write about leadership.",
+    "I ask better questions.",
+    "I build small tools on Sundays.",
+]
+SLOT = 4.0  # seconds per line
+
+
+def typing(x, y, size):
+    """SVG and CSS for the typed line: each line is revealed by a clip that grows in steps."""
+    n = len(TYPED)
+    cycle = SLOT * n
+    css, svg = [], []
+    for i, line in enumerate(TYPED):
+        w = width(line, "brico700", size) + 4
+        chars = len(line)
+        k = f"ty{i}"
+        # keyframes as % of the whole cycle: type in 45% of the slot, hold, then clear.
+        a, b, c = 0, 100 * (SLOT * 0.45) / cycle, 100 * (SLOT * 0.92) / cycle
+        css.append(
+            f"@keyframes {k}{{0%{{transform:scaleX(0);animation-timing-function:steps({chars},end)}}"
+            f"{b:.2f}%{{transform:scaleX(1)}}{c:.2f}%{{transform:scaleX(1)}}{c + 0.01:.2f}%,100%{{transform:scaleX(0)}}}}"
+            f"@keyframes {k}c{{0%{{transform:translateX(0);opacity:1;animation-timing-function:steps({chars},end)}}"
+            f"{b:.2f}%{{transform:translateX({w:.1f}px);opacity:1}}{c:.2f}%{{transform:translateX({w:.1f}px);opacity:1}}"
+            f"{c + 0.01:.2f}%,100%{{opacity:0}}}}"
+            f".c{i} rect{{transform-origin:{x}px 0;animation:{k} {cycle:.0f}s {i * SLOT:.0f}s infinite backwards}}"
+            f".k{i}{{animation:{k}c {cycle:.0f}s {i * SLOT:.0f}s infinite;opacity:0}}"
+        )
+        svg.append(
+            f'<clipPath id="c{i}" class="c{i}"><rect x="{x}" y="{y - size}" width="{w:.1f}" height="{size * 1.4:.0f}"/></clipPath>'
+            f'<text class="ty" x="{x}" y="{y}" clip-path="url(#c{i})">{esc(line)}</text>'
+            f'<rect class="k{i}" x="{x + 2}" y="{y - size * 0.82:.1f}" width="3" height="{size * 0.98:.1f}" fill="{LIME}"/>'
+        )
+    css.append(f".ty{{font:{size}px brico700;fill:{LIME}}}")
+    # Reduced motion: no loop, the first line stays.
+    css.append(
+        "@media (prefers-reduced-motion:reduce){"
+        + "".join(f".c{i} rect,.k{i}{{animation:none}}" for i in range(n))
+        + "".join(f".c{i} rect{{transform:scaleX(0)}}" for i in range(1, n))
+        + "}"
+    )
+    return "".join(css), "".join(svg)
+
+
 def width(text, font, size, spacing=0.0):
     w = FONTS[font]["widths"]
     return sum(w.get(ch, 0.55) for ch in text) * size + spacing * max(len(text) - 1, 0)
@@ -84,6 +130,7 @@ def build(question, layout="wide"):
         f'<tspan x="28" y="{q_top + i * lead:.1f}">{esc(l)}</tspan>' for i, l in enumerate(lines)
     )
 
+    ty_css, ty_svg = typing(64, L["sub_y"], 26 if layout == "wide" else 30)
     head_size = 96
     pill_w = width("curiosity.", "brico800", head_size, spacing=-3) + 44
 
@@ -94,7 +141,6 @@ def build(question, layout="wide"):
     style = f"""{faces}
 .k{{font:15px brico700;letter-spacing:1.6px;fill:{WHITE}}}
 .h{{font:{head_size}px brico800;letter-spacing:-3px;fill:{WHITE}}}
-.s{{font:21px brico700;fill:{WHITE};opacity:.92}}
 .ck{{font:{13 if layout == "wide" else 16}px brico700;letter-spacing:1.4px;fill:{INK}}}
 .q{{font:{size}px serifit;fill:{INK}}}
 .cta{{font:{15 if layout == "wide" else 19}px brico700;fill:{INK}}}
@@ -103,7 +149,8 @@ def build(question, layout="wide"):
 .card{{animation:drop .8s cubic-bezier(.2,.9,.25,1.15) .5s both}}
 @keyframes grow{{from{{transform:scaleX(.2);opacity:0}}to{{transform:none;opacity:1}}}}
 @keyframes drop{{from{{transform:translateY(-26px);opacity:0}}to{{transform:none;opacity:1}}}}
-@media (prefers-reduced-motion:reduce){{.pill,.card{{animation:none}}}}"""
+@media (prefers-reduced-motion:reduce){{.pill,.card{{animation:none}}}}
+{ty_css}"""
 
     title = f"Sameer Kinger. Lead with curiosity. This week's Loud Letter question: {question}"
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-labelledby="t">
@@ -115,7 +162,7 @@ def build(question, layout="wide"):
 <text class="h" x="60" y="196">Lead with</text>
 <g class="pill"><rect x="56" y="222" width="{pill_w:.0f}" height="104" rx="22" fill="{INK}"/></g>
 <text class="h" x="78" y="301">curiosity.</text>
-<text class="s" x="64" y="{L['sub_y']}">I write about leadership, goals and asking better questions.</text>
+{ty_svg}
 <g class="card"><g transform="translate({L['card'][0]} {L['card'][1]}) rotate(-3)">
 <rect x="9" y="9" width="{card_w}" height="{card_h}" rx="22" fill="{INK}"/>
 <rect width="{card_w}" height="{card_h}" rx="22" fill="{LIME}" stroke="{INK}" stroke-width="3.5"/>
