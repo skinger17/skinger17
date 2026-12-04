@@ -4,7 +4,7 @@
 .p{font:600 17px ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace;fill:#ffffff}
 .t{font:40px brico800;letter-spacing:-1px;fill:#111111}
 .d{font:22px serifit;fill:#111111}
-.c{font:700 15px ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace;fill:#111111}
+.c{font:700 13px ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace;fill:#111111}
 .cd{animation:in .6s cubic-bezier(.2,.9,.25,1.15) .3s both}
 @keyframes in{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.cd{animation:none}}</style>
@@ -17,9 +17,9 @@
 <circle cx="512" cy="26" r="7" fill="#f6f1e7" stroke="#111111" stroke-width="2.5"/>
 <circle cx="534" cy="26" r="7" fill="#f6f1e7" stroke="#111111" stroke-width="2.5"/>
 <text class="p" x="22" y="32">~/headroom</text>
-<text class="t" x="26" y="112">Headroom</text>
-<text class="d" x="28" y="168">Sprint capacity and stand-ups for</text><text class="d" x="28" y="198">Scrum teams, in one offline HTML file.</text>
-<rect x="323.0" y="200" width="215" height="30" rx="15" fill="#c6f432" stroke="#111111" stroke-width="2.5"/>
-<text class="c" x="430.5" y="220" text-anchor="middle">OPEN SOURCE · v2.15.0</text>
+<text class="t" x="26" y="118">Headroom</text>
+<text class="d" x="28" y="172">Sprint capacity and stand-ups for</text><text class="d" x="28" y="203">Scrum teams, in one offline HTML file.</text>
+<rect x="282.2" y="12" width="186" height="27" rx="13.5" fill="#c6f432" stroke="#111111" stroke-width="2.5"/>
+<text class="c" x="375.1" y="30.5" text-anchor="middle">OPEN SOURCE · v2.15.0</text>
 </g></g>
 </svg>

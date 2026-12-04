@@ -245,15 +245,15 @@ def build_card(file, path, title, chip, band, band_ink, tilt, lines, version=Non
         for n in ("brico800", "serifit")
     )
     chip_text = f"{chip} · {version}" if version else chip
-    chip_w = MONO_EM * 15 * len(chip_text) + 26
-    body = "".join(f'<text class="d" x="28" y="{168 + i * 30}">{esc(l)}</text>' for i, l in enumerate(lines))
+    chip_w = MONO_EM * 13 * len(chip_text) + 22
+    body = "".join(f'<text class="d" x="28" y="{172 + i * 31}">{esc(l)}</text>' for i, l in enumerate(lines))
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-labelledby="t">
 <title id="t">{esc(title)}: {esc(" ".join(lines))}</title>
 <style>{faces}
 .p{{font:600 17px {MONO};fill:{band_ink}}}
 .t{{font:40px brico800;letter-spacing:-1px;fill:{INK}}}
 .d{{font:22px serifit;fill:{INK}}}
-.c{{font:700 15px {MONO};fill:{INK}}}
+.c{{font:700 13px {MONO};fill:{INK}}}
 .cd{{animation:in .6s cubic-bezier(.2,.9,.25,1.15) .3s both}}
 @keyframes in{{from{{transform:translateY(14px);opacity:0}}to{{transform:none;opacity:1}}}}
 @media (prefers-reduced-motion:reduce){{.cd{{animation:none}}}}</style>
@@ -266,10 +266,10 @@ def build_card(file, path, title, chip, band, band_ink, tilt, lines, version=Non
 <circle cx="{cw - 48}" cy="26" r="7" fill="{PAPER}" stroke="{INK}" stroke-width="2.5"/>
 <circle cx="{cw - 26}" cy="26" r="7" fill="{PAPER}" stroke="{INK}" stroke-width="2.5"/>
 <text class="p" x="22" y="32">{esc(path)}</text>
-<text class="t" x="26" y="112">{esc(title)}</text>
+<text class="t" x="26" y="118">{esc(title)}</text>
 {body}
-<rect x="{cw - chip_w - 22}" y="{ch - 50}" width="{chip_w:.0f}" height="30" rx="15" fill="{LIME if band != LIME else PAPER}" stroke="{INK}" stroke-width="2.5"/>
-<text class="c" x="{cw - chip_w / 2 - 22:.1f}" y="{ch - 30}" text-anchor="middle">{esc(chip_text)}</text>
+<rect x="{cw - chip_w - 92:.1f}" y="12" width="{chip_w:.0f}" height="27" rx="13.5" fill="{LIME if band != LIME else PAPER}" stroke="{INK}" stroke-width="2.5"/>
+<text class="c" x="{cw - chip_w / 2 - 92:.1f}" y="30.5" text-anchor="middle">{esc(chip_text)}</text>
 </g></g>
 </svg>
 """
