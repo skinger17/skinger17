@@ -46,7 +46,7 @@ def main():
     if not pattern.search(readme):
         print("Markers missing in README.md")
         return 1
-    updated = pattern.sub(lambda _: f"{START}{text}{END}", readme)
+    updated = pattern.sub(lambda _: f"{START}\n{text}\n{END}", readme)
     if updated != readme:
         with open("README.md", "w", encoding="utf-8") as f:
             f.write(updated)

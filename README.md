@@ -32,7 +32,9 @@ I've led teams through change for 13+ years. Now I write about what that taught 
 | **[Headroom](https://github.com/skinger17/headroom)** | Sprint capacity, daily stand-ups and Scrum health for one or many teams, in one offline HTML file that never sends your data anywhere. | [![Stars](https://img.shields.io/github/stars/skinger17/headroom?style=flat-square&color=C6F432&labelColor=111111)](https://github.com/skinger17/headroom/stargazers) [![Release](https://img.shields.io/github/v/release/skinger17/headroom?style=flat-square&color=2F5BFF&labelColor=111111)](https://github.com/skinger17/headroom/releases/latest) [Try the demo](https://skinger17.github.io/headroom/) |
 | **[sameerkinger.com](https://sameerkinger.com/?utm_source=github&utm_medium=social&utm_campaign=profile)** | My writing on leadership and curiosity, on a custom WordPress block theme I call Loud Paper. | ![WordPress](https://img.shields.io/badge/WordPress-111111?style=flat-square&logo=wordpress&logoColor=white) ![CSS](https://img.shields.io/badge/CSS-111111?style=flat-square&logo=css&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-111111?style=flat-square&logo=javascript&logoColor=F7DF1E) |
 
-<!-- RELEASE:START -->Latest Headroom release: [v2.15.0](https://github.com/skinger17/headroom/releases/tag/v2.15.0), 4 Dec 2026.<!-- RELEASE:END -->
+<!-- RELEASE:START -->
+Latest Headroom release: [v2.15.0](https://github.com/skinger17/headroom/releases/tag/v2.15.0), 4 Dec 2026.
+<!-- RELEASE:END -->
 
 ### Latest writing
 
