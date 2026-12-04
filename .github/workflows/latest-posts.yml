@@ -1,15 +1,16 @@
-name: Latest posts
+name: Refresh profile
 
 on:
   schedule:
-    - cron: "17 15 * * *"   # daily, 20:47 IST, after the usual 20:00 IST post time
+    - cron: "17 15 * * *"   # daily, 20:47 IST: after the usual 20:00 IST post time
+    - cron: "47 13 * * 0"   # Sundays 19:17 IST: after the 18:00 Loud Letter and the 18:43 homepage update
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: latest-posts
+  group: refresh-profile
   cancel-in-progress: true
 
 jobs:
@@ -18,16 +19,22 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - name: Refresh the post list
+      - name: This week's question (header card)
+        run: python3 scripts/build_hero.py
+      - name: Latest posts
         run: python3 scripts/update_posts.py
+      - name: Latest Headroom release
+        run: python3 scripts/update_release.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Commit if changed
         run: |
-          if git diff --quiet README.md; then
+          if git diff --quiet -- README.md assets; then
             echo "Nothing to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md
-          git commit -m "Update latest posts"
+          git add README.md assets
+          git commit -m "Refresh profile"
           git push

@@ -1,5 +1,8 @@
-<a href="https://sameerkinger.com/?utm_source=github&utm_medium=social&utm_campaign=profile">
-  <img src="https://readme-typing-svg.demolab.com?font=Fraunces&weight=600&size=30&duration=3200&pause=1200&color=C6F432&background=11111100&vCenter=true&width=640&height=48&lines=Hi%2C+I'm+Sameer+Kinger;I've+led+teams+for+13%2B+years;I+write+about+leadership;I+build+small+tools+on+Sundays" alt="Hi, I'm Sameer Kinger. I've led teams for 13+ years, I write about leadership and I build small tools on Sundays." />
+<a href="https://sameerkinger.com/loud-letter/?utm_source=github&utm_medium=social&utm_campaign=profile#join">
+  <picture>
+    <source media="(max-width: 600px)" srcset="assets/hero-phone.svg">
+    <img src="assets/hero.svg" width="100%" alt="Sameer Kinger. Lead with curiosity. This week's Loud Letter question: When did you last say no at work, and what did it cost you?">
+  </picture>
 </a>
 
 [![Website](https://img.shields.io/badge/sameerkinger.com-111111?style=flat-square&logo=wordpress&logoColor=C6F432)](https://sameerkinger.com/?utm_source=github&utm_medium=social&utm_campaign=profile)
@@ -22,6 +25,8 @@ I've led teams through change for 13+ years. Now I write about what that taught 
 | **[Headroom](https://github.com/skinger17/headroom)** | Sprint capacity, daily stand-ups and Scrum health for one or many teams, in one offline HTML file that never sends your data anywhere. | [![Stars](https://img.shields.io/github/stars/skinger17/headroom?style=flat-square&color=C6F432&labelColor=111111)](https://github.com/skinger17/headroom/stargazers) [![Release](https://img.shields.io/github/v/release/skinger17/headroom?style=flat-square&color=2F5BFF&labelColor=111111)](https://github.com/skinger17/headroom/releases/latest) [Try the demo](https://skinger17.github.io/headroom/) |
 | **[sameerkinger.com](https://sameerkinger.com/?utm_source=github&utm_medium=social&utm_campaign=profile)** | My writing on leadership and curiosity, on a custom WordPress block theme I call Loud Paper. | ![WordPress](https://img.shields.io/badge/WordPress-111111?style=flat-square&logo=wordpress&logoColor=white) ![CSS](https://img.shields.io/badge/CSS-111111?style=flat-square&logo=css&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-111111?style=flat-square&logo=javascript&logoColor=F7DF1E) |
 
+<!-- RELEASE:START -->Latest Headroom release: see [releases](https://github.com/skinger17/headroom/releases).<!-- RELEASE:END -->
+
 ### Latest writing
 
 <!-- POSTS:START -->
@@ -32,8 +37,4 @@ I've led teams through change for 13+ years. Now I write about what that taught 
 - [Curious about something? Build a small version](https://sameerkinger.com/think-different/curious-build-a-small-version/?utm_source=github&utm_medium=social&utm_campaign=profile) · 21 Nov 2026
 <!-- POSTS:END -->
 
-### A question to take with you
-
-When did you last say no at work, and what did it cost you?
-
-That was the first Loud Letter's question. A new one goes out [every Sunday](https://sameerkinger.com/loud-letter/?utm_source=github&utm_medium=social&utm_campaign=profile).
+A new question goes out [every Sunday](https://sameerkinger.com/loud-letter/?utm_source=github&utm_medium=social&utm_campaign=profile). The card at the top changes with it.
