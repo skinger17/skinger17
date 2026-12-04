@@ -48,10 +48,10 @@ def fetch_question():
 
 # The moving headline: typed one line at a time, in a loop (his ask, 4 Dec).
 TYPED = [
-    "I've led teams for 13+ years.",
-    "I write about leadership.",
-    "I ask better questions.",
-    "I build small tools on Sundays.",
+    "brew install curiosity",
+    'git commit -m "works on my laptop"',
+    "cat question.txt | think --slowly",
+    "./build --small --weekends-only",
 ]
 SLOT = 4.0  # seconds per line
 MONO = "ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace"
@@ -231,7 +231,7 @@ CARDS = [
     ("card-headroom", "~/headroom", "Headroom", "OPEN SOURCE", BLUE, WHITE, -1.5,
      ["Sprint capacity and stand-ups for", "Scrum teams, in one offline HTML file."]),
     ("card-site", "~/sameerkinger.com", "sameerkinger.com", "LIVE", LIME, INK, 1.2,
-     ["Where I write about leading people.", "Runs on Loud Paper, my own theme."]),
+     ["Where I write about leading people. Runs", "on Loud Paper, a theme I keep refactoring."]),
     ("card-cafe", "~/the-daily-brew-cafe", "The Daily Brew Cafe", "UP & RUNNING", RED, WHITE, 1.0,
      ["A coffee blog today,", "a little café tomorrow."]),
     ("card-canvas", "~/wanderer-canvas", "Wanderer Canvas", "FRESH OUT", INK, WHITE, -1.2,
