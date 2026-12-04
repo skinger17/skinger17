@@ -61,46 +61,48 @@ MONO_EM = 0.6  # advance of one monospace character, in em
 def typing(x, y, size, color, mono=False):
     """SVG and CSS for the typed line.
 
-    SMIL, not CSS: Safari won't animate a clip-path's rect with CSS, so every line
-    showed at once there. Each line's clip width steps one character at a time
-    (calcMode discrete), works in Chrome, Safari and Firefox inside GitHub's <img>.
+    No clip paths: Safari doesn't repaint text when a clipPath changes (CSS or SMIL),
+    so every line showed at once there. Instead each line is drawn once per prefix
+    ("b", "br", "bre", ...) and SMIL flips each prefix's opacity on for its moment.
+    Discrete opacity on plain text works in Safari, Chrome and Firefox inside <img>.
     SMIL ignores reduced-motion, so CSS swaps the animated group for a still line.
     """
     n = len(TYPED)
     cycle = SLOT * n
-    def tl(line):  # mono: pin the width so the caret lands right in any monospace font
-        return f' textLength="{MONO_EM * size * len(line):.1f}" lengthAdjust="spacingAndGlyphs"' if mono else ""
 
+    def tl(text):  # mono: pin the width so the caret lands right in any monospace font
+        return f' textLength="{MONO_EM * size * len(text):.1f}" lengthAdjust="spacingAndGlyphs"' if mono and text else ""
+
+    def wid(text):
+        return MONO_EM * size * len(text) if mono else width(text, "brico700", size)
+
+    def blink(t_on, t_off):  # visible from t_on to t_off (seconds), once per cycle
+        a, b = t_on / cycle, t_off / cycle
+        if a <= 0:
+            kt, vals = f"0;{b:.5f}", "1;0"
+        else:
+            kt, vals = f"0;{a:.5f};{b:.5f}", "0;1;0"
+        return (f'<animate attributeName="opacity" dur="{cycle:.0f}s" repeatCount="indefinite" '
+                f'calcMode="discrete" keyTimes="{kt}" values="{vals}"/>')
+
+    caret_w = MONO_EM * size if mono else 3
     svg = ['<g class="anim">']
     for i, line in enumerate(TYPED):
         start = i * SLOT
         step = SLOT * 0.45 / len(line)
-        times, widths, carets = [0.0], [0.0], [x]
+        hold_end = start + SLOT * 0.92
         for k in range(1, len(line) + 1):
-            t = start + k * step
-            w = (MONO_EM * size * k if mono else width(line[:k], "brico700", size)) + 2
-            times.append(t / cycle)
-            widths.append(w)
-            carets.append(x + w)
-        times.append((start + SLOT * 0.92) / cycle)
-        widths.append(0.0)
-        carets.append(x)
-        if times[1] <= 0:  # keyTimes must rise
-            times[1] = 0.0001
-        kt = ";".join(f"{t:.5f}" for t in times)
-        wv = ";".join(f"{w:.1f}" for w in widths)
-        cv = ";".join(f"{c:.1f}" for c in carets)
-        on = ";".join(["0"] + ["1"] * len(line) + ["0"])
-        svg.append(
-            f'<clipPath id="c{i}"><rect x="{x}" y="{y - size}" width="0" height="{size * 1.4:.0f}">'
-            f'<animate attributeName="width" dur="{cycle:.0f}s" repeatCount="indefinite" calcMode="discrete" keyTimes="{kt}" values="{wv}"/>'
-            f"</rect></clipPath>"
-            f'<text class="ty" x="{x}" y="{y}" clip-path="url(#c{i})"{tl(line)}>{esc(line)}</text>'
-            f'<rect x="{x}" y="{y - size * 0.82:.1f}" width="{MONO_EM * size if mono else 3:.1f}" height="{size * 0.98:.1f}" fill="{color}" opacity="0">'
-            f'<animate attributeName="x" dur="{cycle:.0f}s" repeatCount="indefinite" calcMode="discrete" keyTimes="{kt}" values="{cv}"/>'
-            f'<animate attributeName="opacity" dur="{cycle:.0f}s" repeatCount="indefinite" calcMode="discrete" keyTimes="{kt}" values="{on}"/>'
-            f"</rect>"
-        )
+            t_on = start + (k - 1) * step
+            t_off = start + k * step if k < len(line) else hold_end
+            text = line[:k]
+            if not text.strip():
+                continue
+            svg.append(f'<text class="ty" x="{x}" y="{y}" opacity="0"{tl(text)}>{esc(text)}{blink(t_on, t_off)}</text>')
+            cx = x + wid(text) + 2
+            svg.append(
+                f'<rect x="{cx:.1f}" y="{y - size * 0.82:.1f}" width="{caret_w:.1f}" height="{size * 0.98:.1f}" '
+                f'fill="{color}" opacity="0">{blink(t_on, t_off)}</rect>'
+            )
     svg.append("</g>")
     svg.append(f'<text class="ty still" x="{x}" y="{y}"{tl(TYPED[0])}>{esc(TYPED[0])}</text>')
     family = MONO if mono else "brico700"
@@ -200,8 +202,8 @@ def build(question, layout="wide"):
 
 # The typing line above the header: a terminal prompt, one version per GitHub theme.
 TYPING_OUTS = {
-    "dark": (ROOT / "assets" / "typing-dark.svg", LIME, "#8b949e"),   # lime on GitHub dark: 15:1; prompt 6.2:1
-    "light": (ROOT / "assets" / "typing-light.svg", BLUE, "#57606a"), # blue on white: 5.2:1; prompt 6.4:1
+    "dark": (ROOT / "assets" / "term-dark.svg", LIME, "#8b949e"),   # lime on GitHub dark: 15:1; prompt 6.2:1
+    "light": (ROOT / "assets" / "term-light.svg", BLUE, "#57606a"), # blue on white: 5.2:1; prompt 6.4:1
 }
 PROMPT = "sameer@sunday:~$"
 

@@ -1,7 +1,7 @@
 <a href="https://sameerkinger.com/?utm_source=github&utm_medium=social&utm_campaign=profile">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/typing-dark.svg">
-    <img src="assets/typing-light.svg" height="48" alt="sameer@sunday:~$ I've led teams for 13+ years. I write about leadership. I ask better questions. I build small tools on Sundays.">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/term-dark.svg">
+    <img src="assets/term-light.svg" height="48" alt="sameer@sunday:~$ I've led teams for 13+ years. I write about leadership. I ask better questions. I build small tools on Sundays.">
   </picture>
 </a>
 
