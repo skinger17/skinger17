@@ -29,7 +29,7 @@ I've led teams through change for 13+ years. When something makes me curious, I 
 <a href="https://sameerkinger.com/wanderer-canvas/?utm_source=github&utm_medium=social&utm_campaign=profile"><img src="assets/card-canvas.svg" width="49%" alt="Wanderer Canvas: a slow-travel journal of long stories, practical guides and small moments."></a>
 
 <!-- RELEASE:START -->
-Latest Headroom release: [v2.15.0](https://github.com/skinger17/headroom/releases/tag/v2.15.0), 4 Dec 2026.
+Latest Headroom release: [v2.16.0](https://github.com/skinger17/headroom/releases/tag/v2.16.0), 4 Dec 2026.
 <!-- RELEASE:END -->
 
 ### Curiosity log
