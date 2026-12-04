@@ -5,9 +5,9 @@
 .lbl{font:500 14px ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace;fill:#ffffff}
 .h{font:96px brico800;letter-spacing:-3px;fill:#ffffff}
 .s{font:21px brico700;fill:#ffffff;opacity:.92}
-.ck{font:16px brico700;letter-spacing:1.4px;fill:#111111}
+.ck{font:700 18px ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace;fill:#111111}
 .q{font:40px serifit;fill:#111111}
-.cta{font:19px brico700;fill:#111111}
+.cta{font:700 19px ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace;fill:#111111}
 .qm{font:520px serifit;fill:#ffffff;opacity:.13}
 .pill{transform-box:fill-box;transform-origin:left center;animation:grow .7s cubic-bezier(.2,.8,.2,1) .2s both}
 .card{animation:drop .8s cubic-bezier(.2,.9,.25,1.15) .5s both}
@@ -28,9 +28,9 @@
 <g class="card"><g transform="translate(56 432) rotate(-3)">
 <rect x="9" y="9" width="600" height="300" rx="22" fill="#111111"/>
 <rect width="600" height="300" rx="22" fill="#c6f432" stroke="#111111" stroke-width="3.5"/>
-<text class="ck" x="28" y="52">THIS WEEK'S QUESTION</text>
+<text class="ck" x="28" y="52">// question of the week</text>
 <text class="q"><tspan x="28" y="112.0">When did you last say no at</tspan><tspan x="28" y="160.0">work, and what did it cost you?</tspan></text>
-<text class="cta" x="28" y="272">Sit with it in the Loud Letter →</text>
+<text class="cta" x="28" y="272">git pull a new one every Sunday →</text>
 </g></g>
 <text class="lbl" x="676" y="770" text-anchor="end">question.txt · refreshed every Sunday</text>
 </svg>

@@ -165,9 +165,9 @@ def build(question, layout="wide"):
 .lbl{{font:500 14px {MONO};fill:{WHITE}}}
 .h{{font:{head_size}px brico800;letter-spacing:-3px;fill:{WHITE}}}
 .s{{font:21px brico700;fill:{WHITE};opacity:.92}}
-.ck{{font:{13 if layout == "wide" else 16}px brico700;letter-spacing:1.4px;fill:{INK}}}
+.ck{{font:700 {15 if layout == "wide" else 18}px {MONO};fill:{INK}}}
 .q{{font:{size}px serifit;fill:{INK}}}
-.cta{{font:{15 if layout == "wide" else 19}px brico700;fill:{INK}}}
+.cta{{font:700 {15 if layout == "wide" else 19}px {MONO};fill:{INK}}}
 .qm{{font:520px serifit;fill:{WHITE};opacity:.13}}
 .pill{{transform-box:fill-box;transform-origin:left center;animation:grow .7s cubic-bezier(.2,.8,.2,1) .2s both}}
 .card{{animation:drop .8s cubic-bezier(.2,.9,.25,1.15) .5s both}}
@@ -193,9 +193,9 @@ def build(question, layout="wide"):
 <g class="card"><g transform="translate({L['card'][0]} {L['card'][1]}) rotate(-3)">
 <rect x="9" y="9" width="{card_w}" height="{card_h}" rx="22" fill="{INK}"/>
 <rect width="{card_w}" height="{card_h}" rx="22" fill="{LIME}" stroke="{INK}" stroke-width="3.5"/>
-<text class="ck" x="28" y="{46 if layout == "wide" else 52}">THIS WEEK'S QUESTION</text>
+<text class="ck" x="28" y="{46 if layout == "wide" else 52}">// question of the week</text>
 <text class="q">{q_text}</text>
-<text class="cta" x="28" y="{card_h - 28}">Sit with it in the Loud Letter →</text>
+<text class="cta" x="28" y="{card_h - 28}">git pull a new one every Sunday →</text>
 </g></g>
 <text class="lbl" x="{W - 44}" y="{H - 30}" text-anchor="end">question.txt · refreshed every Sunday</text>
 </svg>
