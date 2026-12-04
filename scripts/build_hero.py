@@ -56,7 +56,7 @@ TYPED = [
 SLOT = 4.0  # seconds per line
 
 
-def typing(x, y, size):
+def typing(x, y, size, color):
     """SVG and CSS for the typed line: each line is revealed by a clip that grows in steps."""
     n = len(TYPED)
     cycle = SLOT * n
@@ -79,9 +79,9 @@ def typing(x, y, size):
         svg.append(
             f'<clipPath id="c{i}" class="c{i}"><rect x="{x}" y="{y - size}" width="{w:.1f}" height="{size * 1.4:.0f}"/></clipPath>'
             f'<text class="ty" x="{x}" y="{y}" clip-path="url(#c{i})">{esc(line)}</text>'
-            f'<rect class="k{i}" x="{x + 2}" y="{y - size * 0.82:.1f}" width="3" height="{size * 0.98:.1f}" fill="{LIME}"/>'
+            f'<rect class="k{i}" x="{x + 2}" y="{y - size * 0.82:.1f}" width="3" height="{size * 0.98:.1f}" fill="{color}"/>'
         )
-    css.append(f".ty{{font:{size}px brico700;fill:{LIME}}}")
+    css.append(f".ty{{font:{size}px brico700;fill:{color}}}")
     # Reduced motion: no loop, the first line stays.
     css.append(
         "@media (prefers-reduced-motion:reduce){"
@@ -130,7 +130,6 @@ def build(question, layout="wide"):
         f'<tspan x="28" y="{q_top + i * lead:.1f}">{esc(l)}</tspan>' for i, l in enumerate(lines)
     )
 
-    ty_css, ty_svg = typing(64, L["sub_y"], 26 if layout == "wide" else 30)
     head_size = 96
     pill_w = width("curiosity.", "brico800", head_size, spacing=-3) + 44
 
@@ -141,6 +140,7 @@ def build(question, layout="wide"):
     style = f"""{faces}
 .k{{font:15px brico700;letter-spacing:1.6px;fill:{WHITE}}}
 .h{{font:{head_size}px brico800;letter-spacing:-3px;fill:{WHITE}}}
+.s{{font:21px brico700;fill:{WHITE};opacity:.92}}
 .ck{{font:{13 if layout == "wide" else 16}px brico700;letter-spacing:1.4px;fill:{INK}}}
 .q{{font:{size}px serifit;fill:{INK}}}
 .cta{{font:{15 if layout == "wide" else 19}px brico700;fill:{INK}}}
@@ -149,8 +149,7 @@ def build(question, layout="wide"):
 .card{{animation:drop .8s cubic-bezier(.2,.9,.25,1.15) .5s both}}
 @keyframes grow{{from{{transform:scaleX(.2);opacity:0}}to{{transform:none;opacity:1}}}}
 @keyframes drop{{from{{transform:translateY(-26px);opacity:0}}to{{transform:none;opacity:1}}}}
-@media (prefers-reduced-motion:reduce){{.pill,.card{{animation:none}}}}
-{ty_css}"""
+@media (prefers-reduced-motion:reduce){{.pill,.card{{animation:none}}}}"""
 
     title = f"Sameer Kinger. Lead with curiosity. This week's Loud Letter question: {question}"
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-labelledby="t">
@@ -162,7 +161,7 @@ def build(question, layout="wide"):
 <text class="h" x="60" y="196">Lead with</text>
 <g class="pill"><rect x="56" y="222" width="{pill_w:.0f}" height="104" rx="22" fill="{INK}"/></g>
 <text class="h" x="78" y="301">curiosity.</text>
-{ty_svg}
+<text class="s" x="64" y="{L['sub_y']}">I write about leadership, goals and asking better questions.</text>
 <g class="card"><g transform="translate({L['card'][0]} {L['card'][1]}) rotate(-3)">
 <rect x="9" y="9" width="{card_w}" height="{card_h}" rx="22" fill="{INK}"/>
 <rect width="{card_w}" height="{card_h}" rx="22" fill="{LIME}" stroke="{INK}" stroke-width="3.5"/>
@@ -174,7 +173,33 @@ def build(question, layout="wide"):
 """
 
 
+# The typing line above the header: transparent, one version per GitHub theme.
+TYPING_OUTS = {
+    LIME: ROOT / "assets" / "typing-dark.svg",   # lime on GitHub dark (#0d1117): 15:1
+    BLUE: ROOT / "assets" / "typing-light.svg",  # brand blue on white: 5.2:1
+}
+
+
+def build_typing(color):
+    size = 30
+    w, h = 720, 52
+    ty_css, ty_svg = typing(4, 38, size, color)
+    face = f"@font-face{{font-family:brico700;src:url(data:font/woff;base64,{FONTS['brico700']['woff']}) format('woff');}}"
+    title = " ".join(TYPED)
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-labelledby="t">
+<title id="t">{esc(title)}</title>
+<style>{face}{ty_css}</style>
+{ty_svg}
+</svg>
+"""
+
+
 def main():
+    for color, out in TYPING_OUTS.items():
+        svg = build_typing(color)
+        if not out.exists() or out.read_text(encoding="utf-8") != svg:
+            out.write_text(svg, encoding="utf-8")
+            print(f"{out.name} built.")
     old = QFILE.read_text(encoding="utf-8").strip() if QFILE.exists() else None
     try:
         q = fetch_question()
