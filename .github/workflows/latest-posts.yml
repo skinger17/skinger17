@@ -19,14 +19,16 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - name: This week's question (header card)
-        run: python3 scripts/build_hero.py
-      - name: Latest posts
-        run: python3 scripts/update_posts.py
       - name: Latest Headroom release
         run: python3 scripts/update_release.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Header, typing line and workbench cards
+        run: python3 scripts/build_hero.py
+      - name: Latest posts
+        run: python3 scripts/update_posts.py
+      - name: Book on my desk
+        run: python3 scripts/update_desk.py
       - name: Commit if changed
         run: |
           if git diff --quiet -- README.md assets; then

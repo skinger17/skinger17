@@ -1,7 +1,7 @@
 <a href="https://sameerkinger.com/?utm_source=github&utm_medium=social&utm_campaign=profile">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/typing-dark.svg">
-    <img src="assets/typing-light.svg" height="52" alt="I've led teams for 13+ years. I write about leadership. I ask better questions. I build small tools on Sundays.">
+    <img src="assets/typing-light.svg" height="48" alt="sameer@sunday:~$ I've led teams for 13+ years. I write about leadership. I ask better questions. I build small tools on Sundays.">
   </picture>
 </a>
 
@@ -19,24 +19,26 @@
 [![X](https://img.shields.io/badge/@sameerkinger-111111?style=flat-square&logo=x&logoColor=white)](https://x.com/sameerkinger)
 [![Medium](https://img.shields.io/badge/Medium-D9301A?style=flat-square&logo=medium&logoColor=white)](https://medium.com/@sameerkinger)
 
-I've led teams through change for 13+ years. Now I write about what that taught me, from feedback people can actually use to the decisions nobody sees.
+I've led teams through change for 13+ years. When something makes me curious, I build a small version of it at the weekend and see what it teaches me. Here's what's on the bench.
 
-- Every Sunday I send one question to sit with for the week. That's [the Loud Letter](https://sameerkinger.com/loud-letter/?utm_source=github&utm_medium=social&utm_campaign=profile).
-- The site runs on its own theme, Loud Paper, and changes in small releases, mostly on weekends.
-- When a tool I want doesn't exist, I build a small version of it. Headroom is one of those.
+### On the workbench
 
-### Things I've built
-
-| Project | What it is | Links |
-|---|---|---|
-| **[Headroom](https://github.com/skinger17/headroom)** | Sprint capacity, daily stand-ups and Scrum health for one or many teams, in one offline HTML file that never sends your data anywhere. | [![Stars](https://img.shields.io/github/stars/skinger17/headroom?style=flat-square&color=C6F432&labelColor=111111)](https://github.com/skinger17/headroom/stargazers) [![Release](https://img.shields.io/github/v/release/skinger17/headroom?style=flat-square&color=2F5BFF&labelColor=111111)](https://github.com/skinger17/headroom/releases/latest) [Try the demo](https://skinger17.github.io/headroom/) |
-| **[sameerkinger.com](https://sameerkinger.com/?utm_source=github&utm_medium=social&utm_campaign=profile)** | My writing on leadership and curiosity, on a custom WordPress block theme I call Loud Paper. | ![WordPress](https://img.shields.io/badge/WordPress-111111?style=flat-square&logo=wordpress&logoColor=white) ![CSS](https://img.shields.io/badge/CSS-111111?style=flat-square&logo=css&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-111111?style=flat-square&logo=javascript&logoColor=F7DF1E) |
+<a href="https://github.com/skinger17/headroom"><img src="assets/card-headroom.svg" width="49%" alt="Headroom: sprint capacity and stand-ups for Scrum teams, in one offline HTML file. Open source."></a>
+<a href="https://sameerkinger.com/?utm_source=github&utm_medium=social&utm_campaign=profile"><img src="assets/card-site.svg" width="49%" alt="sameerkinger.com: where I write about leading people. Runs on Loud Paper, my own theme."></a>
+<a href="https://sameerkinger.com/the-daily-brew-cafe/?utm_source=github&utm_medium=social&utm_campaign=profile"><img src="assets/card-cafe.svg" width="49%" alt="The Daily Brew Cafe: a coffee blog today, a little café tomorrow."></a>
+<a href="https://sameerkinger.com/wanderer-canvas/?utm_source=github&utm_medium=social&utm_campaign=profile"><img src="assets/card-canvas.svg" width="49%" alt="Wanderer Canvas: a slow-travel journal of long stories, practical guides and small moments."></a>
 
 <!-- RELEASE:START -->
 Latest Headroom release: [v2.15.0](https://github.com/skinger17/headroom/releases/tag/v2.15.0), 4 Dec 2026.
 <!-- RELEASE:END -->
 
-### Latest writing
+### Curiosity log
+
+<!-- DESK:START -->
+Reading now: *The Checklist Manifesto* by Atul Gawande, from [The Shelf](https://sameerkinger.com/the-shelf/?utm_source=github&utm_medium=social&utm_campaign=profile).
+<!-- DESK:END -->
+
+Latest writing:
 
 <!-- POSTS:START -->
 - [Sunday is for building](https://sameerkinger.com/think-different/sunday-is-for-building/?utm_source=github&utm_medium=social&utm_campaign=profile) · 2 Dec 2026
@@ -46,4 +48,23 @@ Latest Headroom release: [v2.15.0](https://github.com/skinger17/headroom/release
 - [Curious about something? Build a small version](https://sameerkinger.com/think-different/curious-build-a-small-version/?utm_source=github&utm_medium=social&utm_campaign=profile) · 21 Nov 2026
 <!-- POSTS:END -->
 
-A new question goes out [every Sunday](https://sameerkinger.com/loud-letter/?utm_source=github&utm_medium=social&utm_campaign=profile). The card at the top changes with it.
+### How this page builds itself
+
+Most of this page updates itself. A small Python script runs on GitHub Actions every evening, and again on Sunday after the Loud Letter goes out.
+
+```mermaid
+flowchart LR
+  Q["sameerkinger.com<br/>this week's question"] --> A
+  F["Blog feed<br/>newest posts"] --> A
+  S["The Shelf<br/>book on my desk"] --> A
+  H["Headroom<br/>latest release"] --> A
+  A(["GitHub Action<br/>daily + Sundays"]) --> R["This README<br/>header, cards, lists"]
+  classDef src fill:#f6f1e7,stroke:#111111,color:#111111,stroke-width:2px
+  classDef act fill:#c6f432,stroke:#111111,color:#111111,stroke-width:2px
+  classDef out fill:#2f5bff,stroke:#111111,color:#ffffff,stroke-width:2px
+  class Q,F,S,H src
+  class A act
+  class R out
+```
+
+The code is in [`scripts/`](scripts). A new question goes out [every Sunday](https://sameerkinger.com/loud-letter/?utm_source=github&utm_medium=social&utm_campaign=profile).

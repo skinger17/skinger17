@@ -40,6 +40,10 @@ def main():
     if not text:
         print("Unexpected release data, README left as is.")
         return 0
+    tag = re.search(r"\[(v[\w.\-]+)\]", text)
+    if tag:  # the Headroom workbench card shows the version too
+        with open("assets/release.txt", "w", encoding="utf-8") as f:
+            f.write(tag.group(1) + "\n")
     with open("README.md", encoding="utf-8") as f:
         readme = f.read()
     pattern = re.compile(re.escape(START) + r".*?" + re.escape(END), re.S)

@@ -54,9 +54,11 @@ TYPED = [
     "I build small tools on Sundays.",
 ]
 SLOT = 4.0  # seconds per line
+MONO = "ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace"
+MONO_EM = 0.6  # advance of one monospace character, in em
 
 
-def typing(x, y, size, color):
+def typing(x, y, size, color, mono=False):
     """SVG and CSS for the typed line.
 
     SMIL, not CSS: Safari won't animate a clip-path's rect with CSS, so every line
@@ -66,6 +68,9 @@ def typing(x, y, size, color):
     """
     n = len(TYPED)
     cycle = SLOT * n
+    def tl(line):  # mono: pin the width so the caret lands right in any monospace font
+        return f' textLength="{MONO_EM * size * len(line):.1f}" lengthAdjust="spacingAndGlyphs"' if mono else ""
+
     svg = ['<g class="anim">']
     for i, line in enumerate(TYPED):
         start = i * SLOT
@@ -73,7 +78,7 @@ def typing(x, y, size, color):
         times, widths, carets = [0.0], [0.0], [x]
         for k in range(1, len(line) + 1):
             t = start + k * step
-            w = width(line[:k], "brico700", size) + 2
+            w = (MONO_EM * size * k if mono else width(line[:k], "brico700", size)) + 2
             times.append(t / cycle)
             widths.append(w)
             carets.append(x + w)
@@ -90,16 +95,17 @@ def typing(x, y, size, color):
             f'<clipPath id="c{i}"><rect x="{x}" y="{y - size}" width="0" height="{size * 1.4:.0f}">'
             f'<animate attributeName="width" dur="{cycle:.0f}s" repeatCount="indefinite" calcMode="discrete" keyTimes="{kt}" values="{wv}"/>'
             f"</rect></clipPath>"
-            f'<text class="ty" x="{x}" y="{y}" clip-path="url(#c{i})">{esc(line)}</text>'
-            f'<rect x="{x}" y="{y - size * 0.82:.1f}" width="3" height="{size * 0.98:.1f}" fill="{color}" opacity="0">'
+            f'<text class="ty" x="{x}" y="{y}" clip-path="url(#c{i})"{tl(line)}>{esc(line)}</text>'
+            f'<rect x="{x}" y="{y - size * 0.82:.1f}" width="{MONO_EM * size if mono else 3:.1f}" height="{size * 0.98:.1f}" fill="{color}" opacity="0">'
             f'<animate attributeName="x" dur="{cycle:.0f}s" repeatCount="indefinite" calcMode="discrete" keyTimes="{kt}" values="{cv}"/>'
             f'<animate attributeName="opacity" dur="{cycle:.0f}s" repeatCount="indefinite" calcMode="discrete" keyTimes="{kt}" values="{on}"/>'
             f"</rect>"
         )
     svg.append("</g>")
-    svg.append(f'<text class="ty still" x="{x}" y="{y}">{esc(TYPED[0])}</text>')
+    svg.append(f'<text class="ty still" x="{x}" y="{y}"{tl(TYPED[0])}>{esc(TYPED[0])}</text>')
+    family = MONO if mono else "brico700"
     css = (
-        f".ty{{font:{size}px brico700;fill:{color}}}.still{{display:none}}"
+        f".ty{{font:{'600 ' if mono else ''}{size}px {family};fill:{color}}}.still{{display:none}}"
         "@media (prefers-reduced-motion:reduce){.anim{display:none}.still{display:inline}}"
     )
     return css, "".join(svg)
@@ -151,7 +157,8 @@ def build(question, layout="wide"):
         for name in ("brico800", "brico700", "serifit")
     )
     style = f"""{faces}
-.k{{font:15px brico700;letter-spacing:1.6px;fill:{WHITE}}}
+.k{{font:700 19px {MONO};fill:{LIME}}}
+.lbl{{font:500 14px {MONO};fill:{WHITE}}}
 .h{{font:{head_size}px brico800;letter-spacing:-3px;fill:{WHITE}}}
 .s{{font:21px brico700;fill:{WHITE};opacity:.92}}
 .ck{{font:{13 if layout == "wide" else 16}px brico700;letter-spacing:1.4px;fill:{INK}}}
@@ -168,9 +175,13 @@ def build(question, layout="wide"):
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-labelledby="t">
 <title id="t">{esc(title)}</title>
 <style>{style}</style>
-<rect x="3" y="3" width="{W - 6}" height="{H - 6}" rx="40" fill="{BLUE}" stroke="{INK}" stroke-width="4"/>
+<defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="{WHITE}" stroke-opacity=".09" stroke-width="1.5"/></pattern>
+<clipPath id="panel"><rect x="3" y="3" width="{W - 6}" height="{H - 6}" rx="40"/></clipPath></defs>
+<rect x="3" y="3" width="{W - 6}" height="{H - 6}" rx="40" fill="{BLUE}"/>
+<rect x="3" y="3" width="{W - 6}" height="{H - 6}" fill="url(#grid)" clip-path="url(#panel)"/>
+<rect x="3" y="3" width="{W - 6}" height="{H - 6}" rx="40" fill="none" stroke="{INK}" stroke-width="4"/>
 <text class="qm" x="{L['qm'][0]}" y="{L['qm'][1]}" aria-hidden="true">?</text>
-<text class="k" x="64" y="86">SAMEER KINGER · LEADERSHIP, UNFILTERED</text>
+<text class="k" x="64" y="86">// sameer kinger · leadership, unfiltered</text>
 <text class="h" x="60" y="196">Lead with</text>
 <g class="pill"><rect x="56" y="222" width="{pill_w:.0f}" height="104" rx="22" fill="{INK}"/></g>
 <text class="h" x="78" y="301">curiosity.</text>
@@ -182,34 +193,98 @@ def build(question, layout="wide"):
 <text class="q">{q_text}</text>
 <text class="cta" x="28" y="{card_h - 28}">Sit with it in the Loud Letter →</text>
 </g></g>
+<text class="lbl" x="{W - 44}" y="{H - 30}" text-anchor="end">question.txt · refreshed every Sunday</text>
 </svg>
 """
 
 
-# The typing line above the header: transparent, one version per GitHub theme.
+# The typing line above the header: a terminal prompt, one version per GitHub theme.
 TYPING_OUTS = {
-    LIME: ROOT / "assets" / "typing-dark.svg",   # lime on GitHub dark (#0d1117): 15:1
-    BLUE: ROOT / "assets" / "typing-light.svg",  # brand blue on white: 5.2:1
+    "dark": (ROOT / "assets" / "typing-dark.svg", LIME, "#8b949e"),   # lime on GitHub dark: 15:1; prompt 6.2:1
+    "light": (ROOT / "assets" / "typing-light.svg", BLUE, "#57606a"), # blue on white: 5.2:1; prompt 6.4:1
 }
+PROMPT = "sameer@sunday:~$"
 
 
-def build_typing(color):
-    size = 30
-    w, h = 720, 52
-    ty_css, ty_svg = typing(4, 38, size, color)
-    face = f"@font-face{{font-family:brico700;src:url(data:font/woff;base64,{FONTS['brico700']['woff']}) format('woff');}}"
-    title = " ".join(TYPED)
+def build_typing(color, muted):
+    size = 26
+    w, h = 820, 48
+    px = 4 + MONO_EM * size * (len(PROMPT) + 1)
+    ty_css, ty_svg = typing(px, 33, size, color, mono=True)
+    plen = MONO_EM * size * len(PROMPT)
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-labelledby="t">
-<title id="t">{esc(title)}</title>
-<style>{face}{ty_css}</style>
+<title id="t">{esc(" ".join(TYPED))}</title>
+<style>{ty_css}.p{{font:600 {size}px {MONO};fill:{muted}}}</style>
+<text class="p" x="4" y="33" textLength="{plen:.1f}" lengthAdjust="spacingAndGlyphs">{esc(PROMPT)}</text>
 {ty_svg}
 </svg>
 """
 
 
+# The workbench: one card per build, each its own image so each can link somewhere.
+PAPER, RED = "#f6f1e7", "#d9301a"
+RELEASE = ROOT / "assets" / "release.txt"
+CARDS = [
+    # file, path label, title, chip, band colour, band text colour, tilt, lines (his words where he has them)
+    ("card-headroom", "~/headroom", "Headroom", "OPEN SOURCE", BLUE, WHITE, -1.5,
+     ["Sprint capacity and stand-ups for", "Scrum teams, in one offline HTML file."]),
+    ("card-site", "~/sameerkinger.com", "sameerkinger.com", "LIVE", LIME, INK, 1.2,
+     ["Where I write about leading people.", "Runs on Loud Paper, my own theme."]),
+    ("card-cafe", "~/the-daily-brew-cafe", "The Daily Brew Cafe", "UP & RUNNING", RED, WHITE, 1.0,
+     ["A coffee blog today,", "a little café tomorrow."]),
+    ("card-canvas", "~/wanderer-canvas", "Wanderer Canvas", "FRESH OUT", INK, WHITE, -1.2,
+     ["A slow-travel journal: long stories,", "practical guides, small moments."]),
+]
+
+
+def build_card(file, path, title, chip, band, band_ink, tilt, lines, version=None):
+    W, H = 600, 300
+    cw, ch = 560, 250  # card inside the canvas, room for tilt and shadow
+    faces = "".join(
+        f"@font-face{{font-family:{n};src:url(data:font/woff;base64,{FONTS[n]['woff']}) format('woff');}}"
+        for n in ("brico800", "serifit")
+    )
+    chip_text = f"{chip} · {version}" if version else chip
+    chip_w = MONO_EM * 15 * len(chip_text) + 26
+    body = "".join(f'<text class="d" x="28" y="{168 + i * 30}">{esc(l)}</text>' for i, l in enumerate(lines))
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-labelledby="t">
+<title id="t">{esc(title)}: {esc(" ".join(lines))}</title>
+<style>{faces}
+.p{{font:600 17px {MONO};fill:{band_ink}}}
+.t{{font:40px brico800;letter-spacing:-1px;fill:{INK}}}
+.d{{font:22px serifit;fill:{INK}}}
+.c{{font:700 15px {MONO};fill:{INK}}}
+.cd{{animation:in .6s cubic-bezier(.2,.9,.25,1.15) .3s both}}
+@keyframes in{{from{{transform:translateY(14px);opacity:0}}to{{transform:none;opacity:1}}}}
+@media (prefers-reduced-motion:reduce){{.cd{{animation:none}}}}</style>
+<g class="cd"><g transform="translate(20 22) rotate({tilt} {cw / 2} {ch / 2})">
+<rect x="8" y="8" width="{cw}" height="{ch}" rx="20" fill="{INK}"/>
+<rect width="{cw}" height="{ch}" rx="20" fill="{PAPER}" stroke="{INK}" stroke-width="3.5"/>
+<path d="M1.75 21.75a20 20 0 0 1 20-20h{cw - 43.5}a20 20 0 0 1 20 20v28.25h-{cw - 3.5}z" fill="{band}"/>
+<line x1="1.75" y1="50" x2="{cw - 1.75}" y2="50" stroke="{INK}" stroke-width="3.5"/>
+<circle cx="{cw - 70}" cy="26" r="7" fill="{PAPER}" stroke="{INK}" stroke-width="2.5"/>
+<circle cx="{cw - 48}" cy="26" r="7" fill="{PAPER}" stroke="{INK}" stroke-width="2.5"/>
+<circle cx="{cw - 26}" cy="26" r="7" fill="{PAPER}" stroke="{INK}" stroke-width="2.5"/>
+<text class="p" x="22" y="32">{esc(path)}</text>
+<text class="t" x="26" y="112">{esc(title)}</text>
+{body}
+<rect x="{cw - chip_w - 22}" y="{ch - 50}" width="{chip_w:.0f}" height="30" rx="15" fill="{LIME if band != LIME else PAPER}" stroke="{INK}" stroke-width="2.5"/>
+<text class="c" x="{cw - chip_w / 2 - 22:.1f}" y="{ch - 30}" text-anchor="middle">{esc(chip_text)}</text>
+</g></g>
+</svg>
+"""
+
+
 def main():
-    for color, out in TYPING_OUTS.items():
-        svg = build_typing(color)
+    for out, color, muted in TYPING_OUTS.values():
+        svg = build_typing(color, muted)
+        if not out.exists() or out.read_text(encoding="utf-8") != svg:
+            out.write_text(svg, encoding="utf-8")
+            print(f"{out.name} built.")
+    version = RELEASE.read_text(encoding="utf-8").strip() if RELEASE.exists() else None
+    for c in CARDS:
+        out = ROOT / "assets" / f"{c[0]}.svg"
+        svg = build_card(*c, version=version if c[0] == "card-headroom" else None)
         if not out.exists() or out.read_text(encoding="utf-8") != svg:
             out.write_text(svg, encoding="utf-8")
             print(f"{out.name} built.")
