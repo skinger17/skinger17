@@ -115,7 +115,7 @@ def build(question, layout="wide"):
 <text class="h" x="60" y="196">Lead with</text>
 <g class="pill"><rect x="56" y="222" width="{pill_w:.0f}" height="104" rx="22" fill="{INK}"/></g>
 <text class="h" x="78" y="301">curiosity.</text>
-<text class="s" x="64" y="{L['sub_y']}">I've led teams for 13+ years. Now I write about it.</text>
+<text class="s" x="64" y="{L['sub_y']}">I write about leadership, goals and asking better questions.</text>
 <g class="card"><g transform="translate({L['card'][0]} {L['card'][1]}) rotate(-3)">
 <rect x="9" y="9" width="{card_w}" height="{card_h}" rx="22" fill="{INK}"/>
 <rect width="{card_w}" height="{card_h}" rx="22" fill="{LIME}" stroke="{INK}" stroke-width="3.5"/>
