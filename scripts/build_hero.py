@@ -1,4 +1,6 @@
-"""Build assets/hero.svg and assets/hero-phone.svg: the profile header with this week's Loud Letter question.
+"""Draw the profile's pictures: the header with this week's Loud Letter question
+(assets/hero.svg, hero-phone.svg), the terminal line (assets/term-dark.svg,
+term-light.svg) and the workbench cards (assets/card-*.svg).
 
 Standard library only. The question comes from the homepage's question sticker
 (the same text the site shows after each Sunday send). If the site can't be read
