@@ -57,39 +57,52 @@ SLOT = 4.0  # seconds per line
 
 
 def typing(x, y, size, color):
-    """SVG and CSS for the typed line: each line is revealed by a clip that grows in steps."""
+    """SVG and CSS for the typed line.
+
+    SMIL, not CSS: Safari won't animate a clip-path's rect with CSS, so every line
+    showed at once there. Each line's clip width steps one character at a time
+    (calcMode discrete), works in Chrome, Safari and Firefox inside GitHub's <img>.
+    SMIL ignores reduced-motion, so CSS swaps the animated group for a still line.
+    """
     n = len(TYPED)
     cycle = SLOT * n
-    css, svg = [], []
+    svg = ['<g class="anim">']
     for i, line in enumerate(TYPED):
-        w = width(line, "brico700", size) + 4
-        chars = len(line)
-        k = f"ty{i}"
-        # keyframes as % of the whole cycle: type in 45% of the slot, hold, then clear.
-        a, b, c = 0, 100 * (SLOT * 0.45) / cycle, 100 * (SLOT * 0.92) / cycle
-        css.append(
-            f"@keyframes {k}{{0%{{transform:scaleX(0);animation-timing-function:steps({chars},end)}}"
-            f"{b:.2f}%{{transform:scaleX(1)}}{c:.2f}%{{transform:scaleX(1)}}{c + 0.01:.2f}%,100%{{transform:scaleX(0)}}}}"
-            f"@keyframes {k}c{{0%{{transform:translateX(0);opacity:1;animation-timing-function:steps({chars},end)}}"
-            f"{b:.2f}%{{transform:translateX({w:.1f}px);opacity:1}}{c:.2f}%{{transform:translateX({w:.1f}px);opacity:1}}"
-            f"{c + 0.01:.2f}%,100%{{opacity:0}}}}"
-            f".c{i} rect{{transform-origin:{x}px 0;animation:{k} {cycle:.0f}s {i * SLOT:.0f}s infinite backwards}}"
-            f".k{i}{{animation:{k}c {cycle:.0f}s {i * SLOT:.0f}s infinite;opacity:0}}"
-        )
+        start = i * SLOT
+        step = SLOT * 0.45 / len(line)
+        times, widths, carets = [0.0], [0.0], [x]
+        for k in range(1, len(line) + 1):
+            t = start + k * step
+            w = width(line[:k], "brico700", size) + 2
+            times.append(t / cycle)
+            widths.append(w)
+            carets.append(x + w)
+        times.append((start + SLOT * 0.92) / cycle)
+        widths.append(0.0)
+        carets.append(x)
+        if times[1] <= 0:  # keyTimes must rise
+            times[1] = 0.0001
+        kt = ";".join(f"{t:.5f}" for t in times)
+        wv = ";".join(f"{w:.1f}" for w in widths)
+        cv = ";".join(f"{c:.1f}" for c in carets)
+        on = ";".join(["0"] + ["1"] * len(line) + ["0"])
         svg.append(
-            f'<clipPath id="c{i}" class="c{i}"><rect x="{x}" y="{y - size}" width="{w:.1f}" height="{size * 1.4:.0f}"/></clipPath>'
+            f'<clipPath id="c{i}"><rect x="{x}" y="{y - size}" width="0" height="{size * 1.4:.0f}">'
+            f'<animate attributeName="width" dur="{cycle:.0f}s" repeatCount="indefinite" calcMode="discrete" keyTimes="{kt}" values="{wv}"/>'
+            f"</rect></clipPath>"
             f'<text class="ty" x="{x}" y="{y}" clip-path="url(#c{i})">{esc(line)}</text>'
-            f'<rect class="k{i}" x="{x + 2}" y="{y - size * 0.82:.1f}" width="3" height="{size * 0.98:.1f}" fill="{color}"/>'
+            f'<rect x="{x}" y="{y - size * 0.82:.1f}" width="3" height="{size * 0.98:.1f}" fill="{color}" opacity="0">'
+            f'<animate attributeName="x" dur="{cycle:.0f}s" repeatCount="indefinite" calcMode="discrete" keyTimes="{kt}" values="{cv}"/>'
+            f'<animate attributeName="opacity" dur="{cycle:.0f}s" repeatCount="indefinite" calcMode="discrete" keyTimes="{kt}" values="{on}"/>'
+            f"</rect>"
         )
-    css.append(f".ty{{font:{size}px brico700;fill:{color}}}")
-    # Reduced motion: no loop, the first line stays.
-    css.append(
-        "@media (prefers-reduced-motion:reduce){"
-        + "".join(f".c{i} rect,.k{i}{{animation:none}}" for i in range(n))
-        + "".join(f".c{i} rect{{transform:scaleX(0)}}" for i in range(1, n))
-        + "}"
+    svg.append("</g>")
+    svg.append(f'<text class="ty still" x="{x}" y="{y}">{esc(TYPED[0])}</text>')
+    css = (
+        f".ty{{font:{size}px brico700;fill:{color}}}.still{{display:none}}"
+        "@media (prefers-reduced-motion:reduce){.anim{display:none}.still{display:inline}}"
     )
-    return "".join(css), "".join(svg)
+    return css, "".join(svg)
 
 
 def width(text, font, size, spacing=0.0):
