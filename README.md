@@ -48,23 +48,4 @@ Latest writing:
 - [Curious about something? Build a small version](https://sameerkinger.com/think-different/curious-build-a-small-version/?utm_source=github&utm_medium=social&utm_campaign=profile) · 21 Nov 2026
 <!-- POSTS:END -->
 
-### How this page builds itself
-
-Most of this page updates itself. A small Python script runs on GitHub Actions every evening, and again on Sunday after the Loud Letter goes out.
-
-```mermaid
-flowchart LR
-  Q["sameerkinger.com<br/>this week's question"] --> A
-  F["Blog feed<br/>newest posts"] --> A
-  S["The Shelf<br/>book on my desk"] --> A
-  H["Headroom<br/>latest release"] --> A
-  A(["GitHub Action<br/>daily + Sundays"]) --> R["This README<br/>header, cards, lists"]
-  classDef src fill:#f6f1e7,stroke:#111111,color:#111111,stroke-width:2px
-  classDef act fill:#c6f432,stroke:#111111,color:#111111,stroke-width:2px
-  classDef out fill:#2f5bff,stroke:#111111,color:#ffffff,stroke-width:2px
-  class Q,F,S,H src
-  class A act
-  class R out
-```
-
-The code is in [`scripts/`](scripts). A new question goes out [every Sunday](https://sameerkinger.com/loud-letter/?utm_source=github&utm_medium=social&utm_campaign=profile).
+A new question goes out [every Sunday](https://sameerkinger.com/loud-letter/?utm_source=github&utm_medium=social&utm_campaign=profile).
