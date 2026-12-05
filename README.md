@@ -29,7 +29,7 @@ Weekdays I lead teams. Weekends I open a terminal, make a coffee and build small
 <a href="https://sameerkinger.com/wanderer-canvas/?utm_source=github&utm_medium=social&utm_campaign=profile"><img src="assets/card-canvas.svg" width="49%" alt="Wanderer Canvas: a slow-travel journal of long stories, practical guides and small moments."></a>
 
 <!-- RELEASE:START -->
-Latest Headroom release: [v2.16.0](https://github.com/skinger17/headroom/releases/tag/v2.16.0), 4 Dec 2026.
+Latest Headroom release: [v2.19.0](https://github.com/skinger17/headroom/releases/tag/v2.19.0), 5 Dec 2026.
 <!-- RELEASE:END -->
 
 ### Curiosity log
@@ -41,11 +41,11 @@ Reading now: *The Checklist Manifesto* by Atul Gawande, from [The Shelf](https:/
 Latest writing:
 
 <!-- POSTS:START -->
+- [How to run one-on-ones your team actually wants](https://sameerkinger.com/lead-loud/how-to-run-one-on-one-meetings/?utm_source=github&utm_medium=social&utm_campaign=profile) · 5 Dec 2026
 - [Sunday is for building](https://sameerkinger.com/think-different/sunday-is-for-building/?utm_source=github&utm_medium=social&utm_campaign=profile) · 2 Dec 2026
 - [How to give feedback without crushing motivation](https://sameerkinger.com/lead-loud/how-to-give-feedback-without-crushing-motivation/?utm_source=github&utm_medium=social&utm_campaign=profile) · 28 Nov 2026
 - [The small things that make my day](https://sameerkinger.com/lead-loud/small-things-that-make-my-day/?utm_source=github&utm_medium=social&utm_campaign=profile) · 27 Nov 2026
 - [How to stay curious when you’re busy](https://sameerkinger.com/stay-curious/how-to-stay-curious-when-busy/?utm_source=github&utm_medium=social&utm_campaign=profile) · 25 Nov 2026
-- [Curious about something? Build a small version](https://sameerkinger.com/think-different/curious-build-a-small-version/?utm_source=github&utm_medium=social&utm_campaign=profile) · 21 Nov 2026
 <!-- POSTS:END -->
 
 A new question goes out [every Sunday](https://sameerkinger.com/loud-letter/?utm_source=github&utm_medium=social&utm_campaign=profile).
