@@ -29,7 +29,7 @@ Weekdays I lead teams. Weekends I open a terminal, make a coffee and build small
 <a href="https://sameerkinger.com/wanderer-canvas/?utm_source=github&utm_medium=social&utm_campaign=profile"><img src="assets/card-canvas.svg" width="49%" alt="Wanderer Canvas: a slow-travel journal of long stories, practical guides and small moments."></a>
 
 <!-- RELEASE:START -->
-Latest Headroom release: [v2.19.0](https://github.com/skinger17/headroom/releases/tag/v2.19.0), 5 Dec 2026.
+Latest Headroom release: [v2.20.5](https://github.com/skinger17/headroom/releases/tag/v2.20.5), 8 Dec 2026.
 <!-- RELEASE:END -->
 
 ### Curiosity log
